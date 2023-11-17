@@ -22,6 +22,7 @@ Welcome to the minio deployment wiki!
   edit/add ***/etc/netplan/00-installer-config.yaml;***
 
   '''
+
   network:
     version: 2
     ethernets:

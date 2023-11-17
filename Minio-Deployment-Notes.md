@@ -1,4 +1,3 @@
-Welcome to the minio deployment wiki!
 
 # Install Linux
 1) Ubuntu-22.04.2 or anything with linux kernel 5.x or higher version.

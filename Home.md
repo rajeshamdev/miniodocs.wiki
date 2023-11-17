@@ -6,8 +6,7 @@ Welcome to the minio deployment wiki!
 
 # Post Install Ubuntu-22.04.2
 1) Replicate boot disk partition table to mirror disk and randomize uuid:
-  sgdisk /dev/<disk> -R /dev/<mirrordisk>;
-  sgdisk -G /dev/<mirrordisk>;
+  *** sgdisk /dev/<disk> -R /dev/<mirrordisk>; sgdisk -G /dev/<mirrordisk>; ***
 
 2) attach mirror disk to root pool and boot pool:
   zpool attach <pool> /dev/<disk> /dev/<mirrordisk>;

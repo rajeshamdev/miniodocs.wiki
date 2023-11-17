@@ -56,8 +56,7 @@ Welcome to the minio deployment wiki!
             mii-monitor-interval: 1
    ```
 
-  netplan try (dry run)
-  netplay apply
+  ***netplan try (dry run); netplay apply;***
 
 6) run firewall daemon. Allow minio ports.
 
@@ -65,7 +64,7 @@ Welcome to the minio deployment wiki!
 
 8) Learn and devise snapshot plan for root fs.
 
-9) set quota on /var/log or anything deemed useful.
+9) set quota on /var/log or anything deemed useful - ***zfs set quota=<> rpool/ROOT/ubuntu_nr0dve/var/log***
 
 
 

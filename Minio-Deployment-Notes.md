@@ -69,6 +69,8 @@
 
 # Deploy minio
 
-1. Format minio data disks with XFS. Example: ***for i in {c..n}; do mkfs.xfs /dev/sd$i; done***
+1) Format minio data disks with XFS. Example: ***for i in {c..n}; do mkfs.xfs /dev/sd$i; done***
 
-2. 
+2)
+
+ 

@@ -4,6 +4,7 @@
 2) Select ZFS on boot disk root partition. Ubuntu-22.04.2 Desktop version comes with ZFS option for boot disk.
 
 # Post Install Ubuntu-22.04.2
+
 0) Edit ***/etc/ssh/sshd_config*** for the entry with ***PermitRootLogin***. You can prohit or allow root login. Best practive is ***prohibit-password***. Then ***systemctl restart sshd***
 1) Setup ZFS mirroring for the root disk for disk fault tolerance. Replicate boot disk partition table to mirror disk and randomize uuid:
   ***sgdisk /dev/<disk> -R /dev/<mirrordisk>; sgdisk -G /dev/<mirrordisk>;***

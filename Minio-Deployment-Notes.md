@@ -4,7 +4,8 @@
 2) Select ZFS on boot disk root partition. Ubuntu-22.04.2 Desktop version comes with ZFS option for boot disk.
 
 # Post Install Ubuntu-22.04.2
-1) Replicate boot disk partition table to mirror disk and randomize uuid:
+0) Edit ***/etc/ssh/sshd_config*** for the entry with ***PermitRootLogin***. You can prohit or allow root login. Best practive is ***prohibit-password***. Then ***systemctl restart sshd***
+1) Setup ZFS mirroring for the root disk for disk fault tolerance. Replicate boot disk partition table to mirror disk and randomize uuid:
   ***sgdisk /dev/<disk> -R /dev/<mirrordisk>; sgdisk -G /dev/<mirrordisk>;***
 
 2) attach mirror disk to root pool and boot pool:
@@ -14,7 +15,7 @@
 3) Disable screen timeout;
 
 4) install openssh, ifenslave, chrony (or pkgs as needed):
-  ***apt install openssh-server ifenslave***
+  ***apt install openssh-server vim ifenslave chrony -y***
 
 5) setup net bonding:
   ***modprobe bonding, lsmod | grep bonding***. update /etc/modules with bonding so that bonding modules loaded on reboot.

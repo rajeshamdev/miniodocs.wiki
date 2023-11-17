@@ -7,8 +7,7 @@
 
 0) Edit ***/etc/ssh/sshd_config*** for the entry with ***PermitRootLogin***. You can prohit or allow root login. Best practive is ***prohibit-password***. Then ***systemctl restart sshd***
 
-1) Setup ZFS mirroring for the root disk for disk fault tolerance. Replicate boot disk partition table to mirror disk and randomize uuid:
-  ***sgdisk /dev/<disk> -R /dev/<mirrordisk>; sgdisk -G /dev/<mirrordisk>;***. Two useful commands in this process ***lsblk and blkid***.
+1) Setup ZFS mirroring for the root disk for disk fault tolerance. Replicate boot disk partition table to mirror disk and randomize uuid: ***sgdisk /dev/<disk> -R /dev/<mirrordisk>; sgdisk -G /dev/<mirrordisk>;***. Two useful commands in this process ***lsblk and blkid***.
 
 2) attach mirror disk to root pool and boot pool:
   ***zpool attach <pool> /dev/<disk> /dev/<mirrordisk>;

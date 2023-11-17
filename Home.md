@@ -9,8 +9,8 @@ Welcome to the minio deployment wiki!
   ***sgdisk /dev/<disk> -R /dev/<mirrordisk>; sgdisk -G /dev/<mirrordisk>;***
 
 2) attach mirror disk to root pool and boot pool:
-  zpool attach <pool> /dev/<disk> /dev/<mirrordisk>;
-  zpool status -P 
+  ***zpool attach <pool> /dev/<disk> /dev/<mirrordisk>;
+  zpool status -P***
 
 3) Disable screen timeout;
 

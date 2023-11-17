@@ -15,11 +15,11 @@ Welcome to the minio deployment wiki!
 3) Disable screen timeout;
 
 4) install openssh, ifenslave, chrony (or pkgs as needed):
-  apt install openssh-server ifenslave
+  ***apt install openssh-server ifenslave***
 
 5) setup net bonding:
-  modprobe bonding, lsmod bonding. update /etc/modules with bonding so that bonding modules loaded on reboot.
-  edit/add /etc/netplan/00-installer-config.yaml; checkin this file to devops repo;
+  ***modprobe bonding, lsmod | grep bonding***. update /etc/modules with bonding so that bonding modules loaded on reboot.
+  edit/add ***/etc/netplan/00-installer-config.yaml;***
   netplan try (dry run)
   netplay apply
 

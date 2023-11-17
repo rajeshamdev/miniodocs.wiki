@@ -2,7 +2,7 @@ Welcome to the minio deployment wiki!
 
 # Install Linux
 1) Ubuntu-22.04.2 or anything with linux kernel 5.x or higher version.
-2) Select ZFS on boot disk root partition
+2) Select ZFS on boot disk root partition. Ubuntu-22.04.2 Desktop version comes with ZFS option for boot disk.
 
 # Post Install Ubuntu-22.04.2
 1) Replicate boot disk partition table to mirror disk and randomize uuid:

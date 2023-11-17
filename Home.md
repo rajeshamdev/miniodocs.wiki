@@ -20,9 +20,7 @@ Welcome to the minio deployment wiki!
 5) setup net bonding:
   ***modprobe bonding, lsmod | grep bonding***. update /etc/modules with bonding so that bonding modules loaded on reboot.
   edit/add ***/etc/netplan/00-installer-config.yaml;***
-
-
-
+   ```
     network:
       version: 2
       ethernets:
@@ -56,7 +54,7 @@ Welcome to the minio deployment wiki!
             mode: active-backup
             transmit-hash-policy: layer3+4
             mii-monitor-interval: 1
-
+   ```
 
   netplan try (dry run)
   netplay apply

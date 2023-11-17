@@ -54,8 +54,7 @@
             transmit-hash-policy: layer3+4
             mii-monitor-interval: 1
    ```
-
-  ***netplan try (dry run); netplay apply;***
+   ***netplan try (dry run); netplay apply;***
 
 6) run firewall daemon. Allow minio ports.
 

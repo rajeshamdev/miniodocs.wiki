@@ -1,0 +1,32 @@
+Welcome to the minio deployment wiki!
+
+# Post Install Ubuntu-22.04.2
+1) Replicate boot disk partition table to mirror disk and randomize uuid:
+  sgdisk /dev/<disk> -R /dev/<mirrordisk>;
+  sgdisk -G /dev/<mirrordisk>;
+
+2) attach mirror disk to root pool and boot pool:
+  zpool attach <pool> /dev/<disk> /dev/<mirrordisk>;
+  zpool status -P 
+
+3) Disable screen timeout;
+
+4) install openssh, ifenslave, chrony (or pkgs as needed):
+  apt install openssh-server ifenslave
+
+5) setup net bonding:
+  modprobe bonding, lsmod bonding. update /etc/modules with bonding so that bonding modules loaded on reboot.
+  edit/add /etc/netplan/00-installer-config.yaml; checkin this file to devops repo;
+  netplan try (dry run)
+  netplay apply
+
+6) run firewall daemon. Allow minio ports.
+
+7) Allow security updates.
+
+8) Learn and devise snapshot plan for root fs.
+
+9) set quota on /var/log or anything deemed useful.
+
+
+

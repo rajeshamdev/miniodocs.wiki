@@ -52,10 +52,10 @@ Welcome to the minio deployment wiki!
          routes: 
            - to: default
              via: route IPA
-      parameters:
-        mode: active-backup
-        transmit-hash-policy: layer3+4
-        mii-monitor-interval: 1
+         parameters:
+           mode: active-backup
+           transmit-hash-policy: layer3+4
+           mii-monitor-interval: 1
   '''
 
   netplan try (dry run)

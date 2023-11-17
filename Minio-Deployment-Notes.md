@@ -67,4 +67,5 @@
 9) set quota on /var/log or anything deemed useful - ***zfs set quota=<> rpool/ROOT/ubuntu_nr0dve/var/log***
 
 
+# Deploy minio
 

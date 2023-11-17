@@ -46,16 +46,16 @@ Welcome to the minio deployment wiki!
         bond1:
           interfaces: [eno1, eno2]
           addresses: [IPA/24]
-         nameservers:
-           search: [enter search path something like company.lab]
-           addresses: [nameserver IPA]
-         routes: 
-           - to: default
-             via: route IPA
-         parameters:
-           mode: active-backup
-           transmit-hash-policy: layer3+4
-           mii-monitor-interval: 1
+          nameservers:
+            search: [enter search path something like company.lab]
+            addresses: [nameserver IPA]
+          routes: 
+            - to: default
+              via: route IPA
+          parameters:
+            mode: active-backup
+            transmit-hash-policy: layer3+4
+            mii-monitor-interval: 1
   '''
 
   netplan try (dry run)

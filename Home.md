@@ -23,35 +23,35 @@ Welcome to the minio deployment wiki!
 
   '''
 
-  network:
-    version: 2
-    ethernets:
-      eno1:
-        dhcp4: no
-      eno2:
-        dhcp4: no
-      enp179s0:
-        dhcp4: no
-      enp179s0d1:
-        dhcp4: no
-    bonds:
-      bond0:
-        interfaces: [enp179s0, enp179s0d1]
-        addresses: [IPA/24]
-        parameters:
-          mode: active-backup
-          transmit-hash-policy: layer3+4
-          mii-monitor-interval: 1
+    network:
+      version: 2
+      ethernets:
+        eno1:
+          dhcp4: no
+        eno2:
+          dhcp4: no
+        enp179s0:
+          dhcp4: no
+        enp179s0d1:
+          dhcp4: no
+      bonds:
+        bond0:
+          interfaces: [enp179s0, enp179s0d1]
+          addresses: [IPA/24]
+          parameters:
+            mode: active-backup
+            transmit-hash-policy: layer3+4
+            mii-monitor-interval: 1
 
-    bond1:
-      interfaces: [eno1, eno2]
-      addresses: [IPA/24]
-      nameservers:
-          search: [enter search path something like company.lab]
-          addresses: [nameserver IPA]
-      routes: 
-        - to: default
-          via: route IPA
+        bond1:
+          interfaces: [eno1, eno2]
+          addresses: [IPA/24]
+         nameservers:
+           search: [enter search path something like company.lab]
+           addresses: [nameserver IPA]
+         routes: 
+           - to: default
+             via: route IPA
       parameters:
         mode: active-backup
         transmit-hash-policy: layer3+4

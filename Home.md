@@ -20,6 +20,43 @@ Welcome to the minio deployment wiki!
 5) setup net bonding:
   ***modprobe bonding, lsmod | grep bonding***. update /etc/modules with bonding so that bonding modules loaded on reboot.
   edit/add ***/etc/netplan/00-installer-config.yaml;***
+
+  '''
+network:
+  version: 2
+  ethernets:
+    eno1:
+      dhcp4: no
+    eno2:
+      dhcp4: no
+    enp179s0:
+      dhcp4: no
+    enp179s0d1:
+      dhcp4: no
+  bonds:
+    bond0:
+      interfaces: [enp179s0, enp179s0d1]
+      addresses: [IPA/24]
+      parameters:
+        mode: active-backup
+        transmit-hash-policy: layer3+4
+        mii-monitor-interval: 1
+
+    bond1:
+      interfaces: [eno1, eno2]
+      addresses: [IPA/24]
+      nameservers:
+          search: [enter search path something like company.lab]
+          addresses: [nameserver IPA]
+      routes: 
+        - to: default
+          via: route IPA
+      parameters:
+        mode: active-backup
+        transmit-hash-policy: layer3+4
+        mii-monitor-interval: 1
+  '''
+
   netplan try (dry run)
   netplay apply
 

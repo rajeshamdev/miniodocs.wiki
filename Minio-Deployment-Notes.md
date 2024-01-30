@@ -75,6 +75,9 @@
 
 3) Boot mount all formatted disks by adding entries in ***/etc/fstab***. Example of entry:***UUID=d5802645-ccc7-4e1e-bd23-bd347e14bb65    /minio/data10  xfs    defaults,noatime    0    2***
 
+4) mount -a
+
+5) usermod -a -G minio minioadmin; groupadd minio;
 
 
  

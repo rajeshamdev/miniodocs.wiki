@@ -7,7 +7,7 @@
 
 0) Security tip: Prohibit root login by editing ***/etc/ssh/sshd_config*** with entry ***PermitRootLogin prohibit-password***. Admin user can add entry in root user's ***/root/.ssh/authorized_keys*** with trusted client public key.
 
-1) Setup ZFS mirroring for the root disk for disk fault tolerance. Destroy/clear partition table if any with ***sgdisk -Zog /dev/disk***. Replicate boot disk partition table to mirror disk and randomize uuid: ***sgdisk /dev/origdisk -R /dev/mirrordisk; sgdisk -G /dev/mirrordisk;*** Two useful commands in this process ***lsblk and blkid***.
+1) Setup ZFS mirroring for the root disk for disk fault tolerance: a) Destroy/clear partition table if any; b) Replicate boot disk partition table to mirror disk; c) Randomize uuid; ***sgdisk, lsblk and blkid*** are useful commands.
 
 ```
 Zap (destroy) the GPT and MBR data structures, Clear out all partition data and Convert an MBR or BSD disklabel disk to a GPT disk:
@@ -17,7 +17,7 @@ root@raj:~# sgdisk -Zog /dev/sdb
 root@raj:~# 
 
 
-Replicate the main device's partition table on the specified second device:
+Replicate the main device's partition table on the specified second device: replicate from sda to sdb.
 
 root@raj:~# 
 root@raj:~# sgdisk /dev/sda -R /dev/sdb

@@ -7,7 +7,30 @@
 
 0) Edit ***/etc/ssh/sshd_config*** for the entry with ***PermitRootLogin***. You can prohit or allow root login. Best practive is ***prohibit-password***. Then ***systemctl restart sshd***
 
-1) Setup ZFS mirroring for the root disk for disk fault tolerance. Replicate boot disk partition table to mirror disk and randomize uuid: ***sgdisk /dev/<disk> -R /dev/<mirrordisk>; sgdisk -G /dev/<mirrordisk>;*** Two useful commands in this process ***lsblk and blkid***.
+1) Setup ZFS mirroring for the root disk for disk fault tolerance. Destroy/clear partition table if any with ***sgdisk -Zog /dev/disk***. Replicate boot disk partition table to mirror disk and randomize uuid: ***sgdisk /dev/origdisk -R /dev/mirrordisk; sgdisk -G /dev/mirrordisk;*** Two useful commands in this process ***lsblk and blkid***.
+
+```
+Zap (destroy) the GPT and MBR data structures, Clear out all partition data and Convert an MBR or BSD disklabel disk to a GPT disk:
+
+root@raj:~# 
+root@raj:~# sgdisk -Zog /dev/sdb
+root@raj:~# 
+
+
+Replicate the main device's partition table on the specified second device:
+
+root@raj:~# 
+root@raj:~# sgdisk /dev/sda -R /dev/sdb
+root@raj:~# 
+
+
+Randomize  the disk's GUID and all partitions' unique GUIDs (but not their partition type code GUIDs). This function may be used after cloning a disk in order to render all GUIDs once again unique:
+
+root@raj:~# 
+root@raj:~# sgdisk -G /dev/sdb
+root@raj:~# 
+
+```
 
 2) attach mirror disk to root pool and boot pool:
   ***zpool attach <pool> /dev/<disk> /dev/<mirrordisk>;

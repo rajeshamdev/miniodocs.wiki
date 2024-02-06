@@ -5,7 +5,7 @@
 
 # Post Install OS
 
-0) Edit ***/etc/ssh/sshd_config*** for the entry with ***PermitRootLogin***. You can prohit or allow root login. Best practive is ***prohibit-password***. Then ***systemctl restart sshd***
+0) Prohibit root login by editing ***/etc/ssh/sshd_config*** with entry ***PermitRootLogin prohibit-password***. Admin user can add entry in root user's ***/root/.ssh/authorized_keys*** with trusted user public key.
 
 1) Setup ZFS mirroring for the root disk for disk fault tolerance. Destroy/clear partition table if any with ***sgdisk -Zog /dev/disk***. Replicate boot disk partition table to mirror disk and randomize uuid: ***sgdisk /dev/origdisk -R /dev/mirrordisk; sgdisk -G /dev/mirrordisk;*** Two useful commands in this process ***lsblk and blkid***.
 

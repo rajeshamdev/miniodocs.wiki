@@ -33,8 +33,89 @@ root@raj:~#
 ```
 
 2) attach mirror disk to root pool and boot pool:
-  ***zpool attach <pool> /dev/<disk> /dev/<mirrordisk>;
-  zpool status -P***
+
+```
+root@raj:~# zpool status -P
+  pool: bpool
+ state: ONLINE
+config:
+
+	NAME                                                            STATE     READ WRITE CKSUM
+	bpool                                                           ONLINE       0     0     0
+	  mirror-0                                                      ONLINE       0     0     0
+	    /dev/disk/by-partuuid/c178436b-cb1b-fa4e-b585-a639412caa46  ONLINE       0     0     0
+
+errors: No known data errors
+
+  pool: rpool
+ state: ONLINE
+config:
+
+	NAME                                                            STATE     READ WRITE CKSUM
+	rpool                                                           ONLINE       0     0     0
+	  mirror-0                                                      ONLINE       0     0     0
+	    /dev/disk/by-partuuid/fa6f5095-41b8-734d-b340-24c984db8dbf  ONLINE       0     0     0
+
+errors: No known data errors
+root@raj:~# 
+root@raj:~# zpool status -LP
+  pool: bpool
+ state: ONLINE
+config:
+
+	NAME           STATE     READ WRITE CKSUM
+	bpool          ONLINE       0     0     0
+	  mirror-0     ONLINE       0     0     0
+	    /dev/sda3  ONLINE       0     0     0
+
+errors: No known data errors
+
+  pool: rpool
+ state: ONLINE
+config:
+
+	NAME           STATE     READ WRITE CKSUM
+	rpool          ONLINE       0     0     0
+	  mirror-0     ONLINE       0     0     0
+	    /dev/sda4  ONLINE       0     0     0
+
+errors: No known data errors
+root@raj:~# 
+root@raj:~# 
+root@raj:~# ls -l /dev/disk/by-partuuid | grep sda
+root@raj:~# ls -l /dev/disk/by-partuuid | grep sdb
+root@raj:~# zpool attach bpool /dev/disk/by-partuuid/c178436b-cb1b-fa4e-b585-a639412caa46 /dev/disk/by-partuuid/7ad26994-e855-41f7-897a-d9953cf09c13
+root@raj:~#
+root@raj:~# zpool attach rpool /dev/disk/by-partuuid/fa6f5095-41b8-734d-b340-24c984db8dbf /dev/disk/by-partuuid/adf16a9b-8862-4eee-a302-ea9399f7152d
+root@raj:~# zpool status -LP
+  pool: bpool
+ state: ONLINE
+  scan: scrub repaired 0B in 00:00:00 with 0 errors on Sun Feb 11 00:24:01 2024
+config:
+
+	NAME           STATE     READ WRITE CKSUM
+	bpool          ONLINE       0     0     0
+	  mirror-0     ONLINE       0     0     0
+	    /dev/sda3  ONLINE       0     0     0
+	    /dev/sdb3  ONLINE       0     0     0
+
+errors: No known data errors
+
+  pool: rpool
+ state: ONLINE
+  scan: scrub repaired 0B in 00:00:23 with 0 errors on Sun Feb 11 00:24:24 2024
+config:
+
+	NAME           STATE     READ WRITE CKSUM
+	rpool          ONLINE       0     0     0
+	  mirror-0     ONLINE       0     0     0
+	    /dev/sda4  ONLINE       0     0     0
+	    /dev/sdb4  ONLINE       0     0     0
+
+errors: No known data errors
+root@raj:~# 
+
+```
 
 3) Disable screen timeout;
 

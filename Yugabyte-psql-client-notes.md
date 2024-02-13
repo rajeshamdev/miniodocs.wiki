@@ -1,1 +1,84 @@
-Notes
+# ysqlsh (a psql) client install on linux:
+```
+[root@raj]# wget -q -O - https://downloads.yugabyte.com/get_clients.sh | sh
+ysqlsh is at "yugabyte-client-2.16.0.1/bin/ysqlsh"..  
+ycqlsh is at "yugabyte-client-2.16.0.1/bin/ycqlsh"
+You may want to run
+ sudo ln -s "/root/yb/yugabyte-client-2.16.0.1/postgres/bin/ysqlsh" /usr/local/bin/ysqlsh
+ sudo ln -s "/root/yb/yugabyte-client-2.16.0.1/bin/ycqlsh" /usr/local/bin/ycqlsh
+[root@raj]## 
+[root@raj]## 
+[root@raj]# ls
+yugabyte-client-2.16.0.1
+[root@raj]# cd yugabyte-client-2.16.0.1/
+[root@raj]# ls
+bin  lib  linuxbrew  linuxbrew-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  postgres  pylib  share  version_metadata.json
+[root@raj]#
+```
+
+# Creating a user and granting him/her perms to create db
+
+```
+[root@raj]# ./bin/ysqlsh  -h <IPA>
+ysqlsh (11.2-YB-2.16.0.1-b0)
+Type "help" for help.
+
+yugabyte=# \l
+                                   List of databases
+      Name       |  Owner   | Encoding | Collate |    Ctype    |   Access privileges   
+-----------------+----------+----------+---------+-------------+-----------------------
+ postgres        | postgres | UTF8     | C       | en_US.UTF-8 | 
+ system_platform | postgres | UTF8     | C       | en_US.UTF-8 | 
+ template0       | postgres | UTF8     | C       | en_US.UTF-8 | =c/postgres          +
+                 |          |          |         |             | postgres=CTc/postgres
+ template1       | postgres | UTF8     | C       | en_US.UTF-8 | =c/postgres          +
+                 |          |          |         |             | postgres=CTc/postgres
+ yugabyte        | postgres | UTF8     | C       | en_US.UTF-8 | 
+(5 rows)
+
+yugabyte=# 
+yugabyte=# 
+yugabyte=# 
+yugabyte=# create role engineering;
+CREATE ROLE
+yugabyte=# CREATE ROLE <user> LOGIN PASSWORD '<passwd>';
+CREATE ROLE
+yugabyte=# GRANT engineering TO <user>;
+GRANT ROLE
+yugabyte=# 
+yugabyte=# ALTER USER <user> CREATEDB;
+ALTER ROLE
+yugabyte=# ^D\q
+[root@raj]#
+[root@raj]#
+```
+
+# Connecting to yb
+
+```
+[root@raj]# ./bin/ysqlsh -U <user> -h <IPA> -p 5433
+ysqlsh (11.2-YB-2.16.0.1-b0)
+Type "help" for help.
+
+yugabyte=> CREATE DATABASE globaldb;
+CREATE DATABASE
+yugabyte=> ^D\q
+[root@raj]# ./bin/ysqlsh -U <user> -h <IPA> -p 5433 -d globaldb
+ysqlsh (11.2-YB-2.16.0.1-b0)
+Type "help" for help.
+
+globaldb=> \du
+                                       List of roles
+  Role name   |                         Attributes                         |   Member of   
+--------------+------------------------------------------------------------+---------------
+ engineering  | Cannot login                                               | {}
+ <user>        | Create DB                                                  | {engineering}
+ postgres     | Superuser, Create role, Create DB, Replication, Bypass RLS | {}
+ yb_db_admin  | No inheritance, Cannot login                               | {}
+ yb_extension | Cannot login                                               | {}
+ yb_fdw       | Cannot login                                               | {}
+ yugabyte     | Superuser, Create role, Create DB, Replication, Bypass RLS | {}
+
+globaldb=> 
+
+ ```

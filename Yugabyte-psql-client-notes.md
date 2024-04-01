@@ -204,5 +204,4 @@ yugabyte=# \dt
 ```
 
 # Best Practices
-
 https://docs.yugabyte.com/preview/develop/best-practices-ysql/

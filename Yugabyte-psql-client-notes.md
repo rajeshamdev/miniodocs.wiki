@@ -129,6 +129,7 @@ CREATE DATABASE testdb;
 ```
 To list all databases, use the \l meta-command.
 ```
+yugabyte=# \l
                                  List of databases
       Name       |  Owner   | Encoding | Collate |    Ctype    |   Access privileges
 -----------------+----------+----------+---------+-------------+-----------------------

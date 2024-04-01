@@ -202,6 +202,19 @@ yugabyte=# \dt
  public | users               | table | yugabyte
 
 ```
+To displace schema of table \d tablename
+```
+yugabyte=# \d users
+                                Table "public.users"
+  Column  |     Type      | Collation | Nullable |              Default
+----------+---------------+-----------+----------+-----------------------------------
+ id       | integer       |           | not null | nextval('users_id_seq'::regclass)
+ username | character(25) |           | not null |
+ enabled  | boolean       |           |          | true
+Indexes:
+    "users_pkey" PRIMARY KEY, lsm (id HASH)
+```
+
 
 # Best Practices
 https://docs.yugabyte.com/preview/develop/best-practices-ysql/

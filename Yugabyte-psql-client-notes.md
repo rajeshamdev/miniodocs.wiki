@@ -177,3 +177,28 @@ yugabyte=# \l
 (5 rows)
 
 ```
+
+# Tables
+
+Create a table using the CREATE TABLE statement.
+```
+CREATE TABLE users (
+  id serial,
+  username CHAR(25) NOT NULL,
+  enabled boolean DEFAULT TRUE,
+  PRIMARY KEY (id)
+  );
+
+CREATE TABLE
+```
+
+To list all tables, use the \dt meta-command.
+
+```
+yugabyte=# \dt
+                List of relations
+ Schema |        Name         | Type  |  Owner
+--------+---------------------+-------+----------
+ public | users               | table | yugabyte
+
+```

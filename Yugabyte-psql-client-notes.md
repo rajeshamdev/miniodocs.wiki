@@ -121,4 +121,24 @@ yugabyte=# \du
  yugabyte     | Superuser, Create role, Create DB, Replication, Bypass RLS | {}
 ```
 
+# Databases
 
+YSQL supports databases and schemas, much like PostgreSQL. To create a new database testdb, run the following statement:
+```
+CREATE DATABASE testdb;
+```
+To list all databases, use the \l meta-command.
+```
+                                 List of databases
+      Name       |  Owner   | Encoding | Collate |    Ctype    |   Access privileges
+-----------------+----------+----------+---------+-------------+-----------------------
+ postgres        | postgres | UTF8     | C       | en_US.UTF-8 |
+ system_platform | postgres | UTF8     | C       | en_US.UTF-8 |
+ template0       | postgres | UTF8     | C       | en_US.UTF-8 | =c/postgres          +
+                 |          |          |         |             | postgres=CTc/postgres
+ template1       | postgres | UTF8     | C       | en_US.UTF-8 | =c/postgres          +
+                 |          |          |         |             | postgres=CTc/postgres
+ testdb          | yugabyte | UTF8     | C       | en_US.UTF-8 |
+ yugabyte        | postgres | UTF8     | C       | en_US.UTF-8 |
+(6 rows)
+```

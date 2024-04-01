@@ -97,3 +97,14 @@ Timing is off.
 gdc=> 
 ```
 
+# Users
+
+By default, YugabyteDB has two admin users already created: yugabyte (the recommended user) and postgres (mainly for backward compatibility with PostgreSQL). You can check this as follows:
+```
+gdc=> \conninfo
+You are connected to database "gdc" as user "gdcadmin" on host "172.22.14.18" at port "5433".
+gdc=> 
+
+```
+
+

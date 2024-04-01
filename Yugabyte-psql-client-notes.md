@@ -16,7 +16,7 @@ bin  lib  linuxbrew  linuxbrew-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  postgr
 [root@raj]#
 ```
 
-# Creating a user and granting him/her perms to create db
+# Creating a user and granting perms to create db
 
 ```
 [root@raj]# ./bin/ysqlsh  -h <IPA>

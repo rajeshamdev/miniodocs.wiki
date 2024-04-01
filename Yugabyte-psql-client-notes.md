@@ -102,9 +102,23 @@ gdc=>
 By default, YugabyteDB has two admin users already created: yugabyte (the recommended user) and postgres (mainly for backward compatibility with PostgreSQL). You can check this as follows:
 ```
 gdc=> \conninfo
-You are connected to database "gdc" as user "gdcadmin" on host "172.22.14.18" at port "5433".
+You are connected to database "yugabyte" as user "yugabyte" on host "127.0.0.1" at port "5433".
 gdc=> 
 
+```
+To check all the users provisioned, run the following meta-command:
+
+```
+yugabyte=# \du
+
+                                  List of roles
+  Role name   |                         Attributes                         | Member of 
+--------------+------------------------------------------------------------+-----------
+ postgres     | Superuser, Create role, Create DB, Replication, Bypass RLS | {}
+ yb_db_admin  | No inheritance, Cannot login                               | {}
+ yb_extension | Cannot login                                               | {}
+ yb_fdw       | Cannot login                                               | {}
+ yugabyte     | Superuser, Create role, Create DB, Replication, Bypass RLS | {}
 ```
 
 

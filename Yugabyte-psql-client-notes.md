@@ -143,3 +143,37 @@ yugabyte=# \l
  yugabyte        | postgres | UTF8     | C       | en_US.UTF-8 |
 (6 rows)
 ```
+
+To connect to this database, use the \c meta-command.
+```
+yugabyte=# \c testdb
+You are now connected to database "testdb" as user "yugabyte".
+testdb=#
+
+```
+
+To drop the database we just created, connect to another database and then use the DROP command.
+
+Connect to another database as follows:
+```
+testdb=# \c yugabyte
+You are now connected to database "yugabyte" as user "yugabyte".
+
+yugabyte=# DROP DATABASE testdb;
+DROP DATABASE
+
+Verify that the database is dropped:
+yugabyte=# \l
+                                   List of databases
+      Name       |  Owner   | Encoding | Collate |    Ctype    |   Access privileges
+-----------------+----------+----------+---------+-------------+-----------------------
+ postgres        | postgres | UTF8     | C       | en_US.UTF-8 |
+ system_platform | postgres | UTF8     | C       | en_US.UTF-8 |
+ template0       | postgres | UTF8     | C       | en_US.UTF-8 | =c/postgres          +
+                 |          |          |         |             | postgres=CTc/postgres
+ template1       | postgres | UTF8     | C       | en_US.UTF-8 | =c/postgres          +
+                 |          |          |         |             | postgres=CTc/postgres
+ yugabyte        | postgres | UTF8     | C       | en_US.UTF-8 |
+(5 rows)
+
+```

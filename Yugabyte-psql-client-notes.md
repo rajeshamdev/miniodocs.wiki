@@ -82,3 +82,20 @@ globaldb=> \du
 globaldb=> 
 
  ```
+
+# Query timing
+You can turn the display of how long each SQL statement takes (in milliseconds) on and off by using the \timing meta-command, as follows:
+```
+Enable Timing:
+
+gdc=> \timing
+Timing is on.
+gdc=> 
+
+Disable timing:
+
+gdc=> \timing off 
+Timing is off.
+gdc=> 
+```
+

@@ -218,3 +218,8 @@ Indexes:
 
 # Best Practices
 https://docs.yugabyte.com/preview/develop/best-practices-ysql/
+
+# Distributed SQL Tips and Tricks
+https://www.yugabyte.com/blog/distributed-sql-tips-and-tricks-march-6-2020/
+
+This talks about why not to use auto-icrementing ids.

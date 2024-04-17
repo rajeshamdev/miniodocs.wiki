@@ -215,6 +215,17 @@ Indexes:
     "users_pkey" PRIMARY KEY, lsm (id HASH)
 ```
 
+# ysql_dump
+```
+1. Install Yugabyte that has the ysql_dump tool:
+gunzip < yugabyte-2.20.1.3-b3-linux-x86_64.tar.gz | tar xvf -
+cd yugabyte-2.20.1.3
+./bin/post_install.sh 
+
+2. To dump schema and data:
+To dump schema: ./postgres/bin/ysql_dump -h <IPA> -U <dbuser> -d <dbname> -p 5433 -v -s
+To dump scheme and data: ./postgres/bin/ysql_dump -h <IPA> -U <dbuser> -d <dbname> -p 5433 -v
+```
 
 # Best Practices
 https://docs.yugabyte.com/preview/develop/best-practices-ysql/

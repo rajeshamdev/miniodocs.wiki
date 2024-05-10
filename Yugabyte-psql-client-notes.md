@@ -234,3 +234,11 @@ https://docs.yugabyte.com/preview/develop/best-practices-ysql/
 https://www.yugabyte.com/blog/distributed-sql-tips-and-tricks-march-6-2020/
 
 This talks about why not to use auto-icrementing ids.
+
+
+# List all unique and foreign key contraints
+
+Display all foreign keys: `SELECT conname AS constraint_name, pg_get_constraintdef(oid) AS constraint_definition FROM pg_constraint WHERE contype = 'f';`
+
+Display all unique constraints: `SELECT conname AS constraint_name, pg_get_constraintdef(oid) AS constraint_definition FROM pg_constraint WHERE contype = 'u';`
+
